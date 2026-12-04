@@ -11,7 +11,7 @@ module/
     module.json   optional - enable/disable and load order
     init.ps1      optional - Pode state and lockables
     routes.ps1    optional - Add-PodeRoute / Add-PodeRouteGroup calls
-    api/          your route scriptblock files (any names you like)
+    api/          your route scriptblock files (folder can be in any name)
 ```
 
 ## Load order
