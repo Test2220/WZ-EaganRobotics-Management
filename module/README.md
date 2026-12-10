@@ -20,7 +20,11 @@ module/
    so a module's routes can use state created by another module.
 2. Modules load by `order` in `module.json` (lowest first, default 100), then by folder name.
 
-Current modules: arena (10), Game2026 (20), Stacklight (30), music (40).
+Current modules: arena (10), Game2026 (20), Stacklight (30), music (40), navigation (90).
+
+To put a new page in the site menu, add it to `module/navigation/pages.json` and set its
+`"module"` to your folder name, so the menu greys it out when your module is disabled.
+Any `.pode` file in `views/` is also reachable at `/view/<folder>/<file>` with no route needed.
 
 ## module.json
 

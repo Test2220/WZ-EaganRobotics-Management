@@ -1,27 +1,33 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nexus Config - WZ Arena</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles/style.css" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/js/nav.js"></script>
 </head>
 <body>
-<div id="mainview">
-<form action="./post" id="NexusConfig" method="post">
-<h2>Manual add</h2>
-    <div class="form-row'>
-        <label for="APIKEY">API Key</label>
-        <input type="text" class="input-text input-text-block" id="APIKEY" name="APIKEY"/>
-    </div>
-    <div class="form-row'>
-        <label for="EventKey">EventKey</label>
-        <input type="text" class="input-text input-text-block" id="EventKey" name="EventKey"/>
-    </div>
-    <div class="form-row mx-auto">
-        <input type="submit" class="btn-submit" id="btn-submit" />
-    </div>
-
-
-</form>
-</div>
+<main id="mainview" class="wz-page wz-narrow">
+    <header class="wz-header">
+        <h1>Nexus Config</h1>
+        <p>FRC Nexus API connection.</p>
+    </header>
+    <form action="./post" id="NexusConfig" method="post" class="wz-card">
+        <div class="form-row">
+            <label for="APIKEY">API key</label>
+            <input type="text" class="input-text input-text-block" id="APIKEY" name="APIKEY" />
+        </div>
+        <div class="form-row">
+            <label for="EventKey">Event key</label>
+            <input type="text" class="input-text input-text-block" id="EventKey" name="EventKey" />
+        </div>
+        <div class="form-actions">
+            <input type="submit" class="btn-submit" id="btn-submit" value="Save" />
+        </div>
+    </form>
+</main>
 </body>
 </html>

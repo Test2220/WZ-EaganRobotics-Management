@@ -1,0 +1,5 @@
+{
+    "enabled": true,
+    "order": 90,
+    "description": "Site navigation: home launcher, nav bar data (/api/nav) and /view/* routes for every .pode file"
+}

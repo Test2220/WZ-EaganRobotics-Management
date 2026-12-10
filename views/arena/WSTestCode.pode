@@ -1,16 +1,29 @@
-<html>
-    <head>
-        <title>WebSockets</title>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-        <script type="text/javascript" src="/js/WSAudio.js"></script>
-    </head>
-    <body>
-        <p>Clicking submit will broadcast the message to all connected clients</p>
-        <form id='bc-form'>
-            <input type='text' name='message' placeholder='Enter any random text' />
-            <input type='submit' value='Broadcast!' />
-        </form>
-
-        <div id='messages'></div>
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebSocket Test - WZ Arena</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles/style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="/js/WSAudio.js"></script>
+    <script src="/js/nav.js"></script>
+</head>
+<body>
+<main id="mainview" class="wz-page wz-narrow">
+    <header class="wz-header">
+        <h1>WebSocket Test</h1>
+        <p>Sends the message to every connected client.</p>
+    </header>
+    <form id="bc-form" class="wz-card">
+        <label for="wz-message">Message</label>
+        <div class="form-row wz-pair">
+            <input type="text" id="wz-message" name="message" placeholder="Enter any text" />
+            <input type="submit" value="Broadcast" />
+        </div>
+        <div id="messages"></div>
+    </form>
+</main>
+</body>
 </html>

@@ -1,44 +1,63 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-
-    <link rel="stylesheet" href="/style/style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stacklight Config - WZ Arena</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles/style.css" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/js/nav.js"></script>
 </head>
 <body>
-<div id="mainview">
-<form action="/api/arena/Stack/config" id="StacklightConfig" method="post">
-<h2>Manual add</h2>
-    <div class="form-row'>
-        <label for="BlueSCC">BlueSCC</label>
-        <input type="text" class="input-text input-text-block" id="BlueSCCIP" name="BlueSCC" value=$($data.BlueSCC;) />
-        <label for="BlueSCCPort">BlueSCCPort</label>
-        <input type="text" class="input-text input-text-block" id="BlueSCCPort" name="BlueSCCPort" value=$($data.BlueSCCPort;) />
-    </div>
-    <div class="form-row'>
-        <label for="RedSCC">RedSCC</label>
-        <input type="text" class="input-text input-text-block" id="RedSCCIP" name="RedSCC" value=$($data.RedSCC;) />
-        <label for="RedSCCport">RedSCCport</label>
-        <input type="text" class="input-text input-text-block" id="RedSCCPort" name="RedSCCport" value=$($data.RedSCCport;) />
-    </div>
-        <div class="form-row'>
-        <label for="MiddleStack">MiddleStack</label>
-        <input type="text" class="input-text input-text-block" id="MiddleStackIP" name="MiddleStack" value=$($data.MiddleStack;) />
-        <label for="MiddleStackPort">MiddleStackPort</label>
-        <input type="text" class="input-text input-text-block" id="MiddleStackPort" name="MiddleStackPort" value=$($data.MiddleStackPort;) />
-    </div>
-    <div class="form-row mx-auto">
-        <input type="submit" class="btn-submit" id="btn-submit" />
-    </div>
-
-
-</form>
-<div id="IPListContainer">
-<table id="IPTable">
+<main id="mainview" class="wz-page wz-narrow">
+    <header class="wz-header">
+        <h1>Stacklight Config</h1>
+        <p>Controller addresses for each stacklight. Devices that have phoned home are listed below.</p>
+    </header>
+    <form action="/api/arena/Stack/config" id="StacklightConfig" method="post" class="wz-card">
+        <div class="form-row wz-pair">
+            <div>
+                <label for="BlueSCCIP">Blue SCC IP</label>
+                <input type="text" class="input-text input-text-block" id="BlueSCCIP" name="BlueSCC" value="$($data.BlueSCC;)" />
+            </div>
+            <div>
+                <label for="BlueSCCPort">Port</label>
+                <input type="text" class="input-text input-text-block" id="BlueSCCPort" name="BlueSCCPort" value="$($data.BlueSCCPort;)" />
+            </div>
+        </div>
+        <div class="form-row wz-pair">
+            <div>
+                <label for="RedSCCIP">Red SCC IP</label>
+                <input type="text" class="input-text input-text-block" id="RedSCCIP" name="RedSCC" value="$($data.RedSCC;)" />
+            </div>
+            <div>
+                <label for="RedSCCPort">Port</label>
+                <input type="text" class="input-text input-text-block" id="RedSCCPort" name="RedSCCport" value="$($data.RedSCCport;)" />
+            </div>
+        </div>
+        <div class="form-row wz-pair">
+            <div>
+                <label for="MiddleStackIP">Middle stack IP</label>
+                <input type="text" class="input-text input-text-block" id="MiddleStackIP" name="MiddleStack" value="$($data.MiddleStack;)" />
+            </div>
+            <div>
+                <label for="MiddleStackPort">Port</label>
+                <input type="text" class="input-text input-text-block" id="MiddleStackPort" name="MiddleStackPort" value="$($data.MiddleStackPort;)" />
+            </div>
+        </div>
+        <div class="form-actions">
+            <input type="submit" class="btn-submit" id="btn-submit" value="Save" />
+        </div>
+    </form>
+    <section id="IPListContainer" class="wz-card" style="margin-top:16px">
+        <h2>Phoned-home devices</h2>
+        <table id="IPTable" class="wz-table">
  $(foreach ($ip in $data.IPList) {
-                "<tr><td>$($ip)</td><tr>";
+                "<tr><td>$($ip)</td></tr>";
  })
-</table>
-</div>
-</div>
+        </table>
+    </section>
+</main>
 </body>
 </html>

@@ -1,0 +1,40 @@
+{
+    "_readme": "Navigation registry. Add a page here to give it a friendly name, category and link in the nav bar and home page. Any .pode file in /views that is NOT listed here is still reachable at /view/<folder>/<file> and shows up under 'All view files' on the home page. Fields: title, route (URL to open), view (path under /views without .pode, used to detect missing/empty files), category (id from categories), description, display (true = broadcast screen: opens in a new tab and never shows the nav bar), requires (server.json flag that must be true, e.g. Music), module (module folder that serves the route; the page shows as off when that module is disabled), confirm (true = ask before opening), hidden (true = keep out of the nav bar but list on home).",
+    "categories": [
+        { "id": "ops",      "title": "Match Operations" },
+        { "id": "displays", "title": "Displays" },
+        { "id": "music",    "title": "Music" },
+        { "id": "field",    "title": "Field & Stacklights" },
+        { "id": "setup",    "title": "Setup" },
+        { "id": "testing",  "title": "Testing" },
+        { "id": "server",   "title": "Server" }
+    ],
+    "pages": [
+        { "title": "Home",                 "route": "/",                            "view": "index",                 "category": "ops",      "description": "Launcher for every page on this server.", "hidden": true },
+        { "title": "Scorekeeper",          "route": "/arena/scorekeeper",           "view": "arena/Scorekeeper",     "module": "arena", "category": "ops",      "description": "Enter auto/teleop/endgame points and fouls for both alliances." },
+        { "title": "Announcer",            "route": "/arena/Announcer",             "view": "arena/AnnouncerDisplay","module": "arena", "category": "ops",      "description": "Live score breakdown for the announcer table." },
+        { "title": "Score Dashboard",      "route": "/arena/points",                "view": "arena/ScoreDashboard",  "module": "arena", "category": "ops",      "description": "Score dashboard (route exists, view file not yet created)." },
+
+        { "title": "Audience Overlay",     "route": "/arena/Audiance/game",         "view": "arena/AudianceGameBug", "module": "arena", "category": "displays", "description": "In-match score bug for the stream / projector.", "display": true },
+        { "title": "Final Score Screen",   "route": "/arena/final",                 "view": "arena/FullscreenDisplay","module": "arena", "category": "displays","description": "Full-screen match result display.", "display": true },
+        { "title": "Game Audio Playback",  "route": "/arena/Audiance/AudioPlayback","view": "arena/soundplayer",     "module": "arena", "category": "displays", "description": "Leave open on the sound PC to play match sounds.", "display": true },
+
+        { "title": "Music Control",        "route": "/music",                       "view": "music/MusicControl",    "module": "music", "category": "music",    "description": "Switch playlists and pick crowd-rally songs.", "requires": "Music" },
+
+        { "title": "Stacklight Test",      "route": "/arena/stack",                 "view": "arena/stacklightTest",  "module": "arena", "category": "field",    "description": "Manually drive each stacklight." },
+        { "title": "Stacklight Config",    "route": "/api/arena/Stack/config",      "view": "arena/StackSetup",      "module": "Stacklight", "category": "field",    "description": "Set stacklight controller IPs and ports." },
+
+        { "title": "Music Player Setup",   "route": "/setup",                       "view": "setup",                 "module": "music", "category": "setup",    "description": "Only served when Music is on and the player could not be reached at startup.", "requires": "Music" },
+        { "title": "Nexus Config",         "route": "/view/Nexusconfig",            "view": "Nexusconfig",           "category": "setup",    "description": "Nexus API key form (no POST handler yet)." },
+        { "title": "Rule Maker",           "route": "/view/arena/ruleMaker",        "view": "arena/ruleMaker",       "category": "setup",    "description": "Add game rules (posts to /api/arena/ruleadd)." },
+
+        { "title": "Test Arena",           "route": "/arena/Test",                  "view": "arena/testArena",       "module": "arena", "category": "testing",  "description": "Fire match sounds and test arena states." },
+        { "title": "WebSocket Test",       "route": "/view/arena/WSTestCode",       "view": "arena/WSTestCode",      "category": "testing",  "description": "Broadcast a test WebSocket message." },
+        { "title": "Arena Test (blank)",   "route": "/view/arena/ArenaTest",        "view": "arena/ArenaTest",       "category": "testing",  "description": "Placeholder view." },
+
+        { "title": "Logs",                 "route": "/arena/log",                   "module": "arena", "category": "server",   "description": "Browse the server log folder." },
+        { "title": "Save State",           "route": "/pode/save",                   "category": "server",   "description": "Write Pode state to data/state.json.", "confirm": true },
+        { "title": "Update (git pull)",    "route": "/pode/update",                 "category": "server",   "description": "Pull the latest code on the server.", "confirm": true },
+        { "title": "Reload Server",        "route": "/pode/reload",                 "category": "server",   "description": "Save state and restart Pode.", "confirm": true }
+    ]
+}

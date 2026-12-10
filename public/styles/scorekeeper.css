@@ -1,146 +1,53 @@
-body{
-    width: auto;
-  height: auto;
-  overflow: hidden;
-  font-size: large;
-  font-family: "Trebuchet MS", Haettenschweiler, 'Arial Bold', sans-serif;
-
-}
-#mainview{
-  width: auto;
-  height: auto;
- display: flex;
+/* Scorekeeper + Announcer layout. Colours and buttons come from style.css. */
+.sk-layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) minmax(420px, 2fr) minmax(230px, 1fr);
+    gap: 16px;
+    align-items: start;
 }
 
-#redcontainer{
-    background-color: red;
-    position: absolute;
- left: 0px;
-  width: 22%;
-  height: 355px;
-  border: 3px solid #73AD21;
-  margin: 2px;
+/* alliance tower panels */
+#redContainer, #blueContainer { padding: 0; overflow: hidden; }
+#redContainer  { background: var(--wz-red-tint); }
+#blueContainer { background: var(--wz-blue-tint); }
+.sk-panel-title { margin: 0; padding: 10px 14px; color: #fff; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; }
+#redContainer  .sk-panel-title { background: var(--wz-red); }
+#blueContainer .sk-panel-title { background: var(--wz-blue); text-align: right; }
 
-}#bluecontainer{
-    background-color: blue;
-    position: absolute;
-  right: 0px;
-  width: 22%;
-  height: 355px;
-  border: 3px solid #73AD21;
-  margin: 2px;
-}#FoulSection{
-    bottom: 15%;
-    width: auto;
-    height: 175;
-    position:absolute;
-    left: 20%;
-    right: 20%;
-    padding: 10px;
-    background-color: darkcyan;
-    text-align: center;
+#redTowerTable, #blueTowerTable { width: 100%; border-collapse: separate; border-spacing: 6px; padding: 4px 8px 10px; }
+#redTowerTable td, #blueTowerTable td { padding: 0; }
+.sk-label td { padding-top: 8px !important; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--wz-muted); }
+#blueTowerTable .sk-label td { text-align: right; }
+#redTowerTable button, #blueTowerTable button { width: 100%; min-height: 52px; font-size: 22px; font-variant-numeric: tabular-nums; }
+#redTowerTable button  { background: var(--wz-red); }
+#redTowerTable button:hover  { background: var(--wz-red-dark); }
+#blueTowerTable button { background: var(--wz-blue); }
+#blueTowerTable button:hover { background: var(--wz-blue-dark); }
 
-}#RedFouls{
-width: 45%;
-left: 1%;
-height: 90%;
-position: absolute;
-background-color: coral;
-}#BlueFouls{
-width: 45%;
-height: 90%;
-right: 1%;
-position: absolute;
-background-color: cornflowerblue;
+/* fouls */
+#FoulSection { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#RedFouls, #BlueFouls { display: grid; gap: 10px; align-content: start; }
+.sk-counter {
+    display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 10px;
+    padding: 8px; border-radius: 8px; background: #f6f7fb; text-align: center; font-weight: 600;
 }
+#RedFouls  .sk-counter { background: var(--wz-red-tint); }
+#BlueFouls .sk-counter { background: var(--wz-blue-tint); }
+.sk-counter button { width: 100%; min-height: 48px; font-size: 24px; padding: 0; }
+#RedFouls  .sk-counter button { background: var(--wz-red); }
+#RedFouls  .sk-counter button:hover { background: var(--wz-red-dark); }
+#BlueFouls .sk-counter button { background: var(--wz-blue); }
+#BlueFouls .sk-counter button:hover { background: var(--wz-blue-dark); }
 
-#RedFoulContainer{
-    left: 0%;
-    width: 49%;
-    position: absolute;
+/* announcer: score matrix only, larger */
+.sk-announcer #Scorematrix td { font-size: 30px; padding: 10px; }
+.sk-announcer #Scorematrix .PointLines { font-size: 22px; }
+.sk-announcer #Scorematrix .wz-total td { font-size: 44px; }
+
+@media (max-width: 1100px) {
+    .sk-layout { grid-template-columns: 1fr 1fr; }
+    #ScoreStats { grid-column: 1 / -1; grid-row: 1; }
 }
-#RedTechFoulConainer{
-    right: 0%;
-    width: 49%;
-      position: absolute;
-}#BlueFoulContainer{
-    right: 0%;
-    width: 49%;
-    position: absolute;
-}
-#BlueTechFoulConainer{
-    left: 0%;
-    width: 49%;
-      position: absolute;
-}
-#blueTowerTable{
-    color: white;
-    right: 0px;
-    position: absolute;
-    text-align: center;
-    width: 100%;
-    font-size:  20;
-}#redTowerTable{
-    left: 0px;
-    position: absolute;
-    text-align: center;
-    width: 100%;
-    font-size:  20
-}
-#ScoreStats{
-     position: absolute;
-  left: 25%;
-  width: auto;
-  right: 25%;
-  text-align: center;
-}#Scorematrix{
-    width: 100%;
-    text-align: center;
-    font-size: xx-large;
-    border-top: 1px black;
-    border-bottom: 1px black;
-
-}
-.red{
-    background-color: red;
-    color:white;
-
-
-}.blue{
-    background-color: blue;
-    color: white;
-}.pointlines{
-
-    background-color: brown;
-}
-
-
-/* CSS */
-button{
-    appearance: button;
-    backface-visibility: hidden;
-    background-color: #0beb4e;
-    border-radius: 6px;
-    border-width: 0;
-    box-shadow: rgba(50, 50, 93, .1) 0 0 0 1px inset,rgba(50, 50, 93, .1) 0 2px 5px 0,rgba(0, 0, 0, .07) 0 1px 1px 0;
-    box-sizing: border-box;
-    color: black;
-    cursor: pointer;
-    font-family: -apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif;
-    font-size: 100%;
-    height: 44px;
-    line-height: 1.15;
-    margin: 12px 0 0;
-    outline: none;
-    overflow: hidden;
-    padding: 0 25px;
-    position: relative;
-    text-align: center;
-    text-transform: none;
-    transform: translateZ(0);
-    transition: all .2s,box-shadow .08s ease-in;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-    width: 100%;
+@media (max-width: 720px) {
+    .sk-layout, #FoulSection { grid-template-columns: 1fr; }
 }

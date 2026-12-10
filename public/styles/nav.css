@@ -1,0 +1,63 @@
+/* WZ navigation bar + home launcher. Everything is scoped under #wz-nav / #wz-home
+   so it does not fight style.css (which styles every <button> at 100% width). */
+body.wz-has-nav { padding-top: 52px; }
+
+#wz-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10000;
+    display: flex; align-items: center; gap: 4px;
+    height: 44px; padding: 0 12px; box-sizing: border-box;
+    background: #1f2a44; color: #fff;
+    font: 14px/1.2 -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+#wz-nav a { color: inherit; text-decoration: none; }
+#wz-nav .wz-brand { font-weight: 700; margin-right: 12px; white-space: nowrap; }
+#wz-nav .wz-menus { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; }
+#wz-nav .wz-here { margin-left: auto; opacity: .75; white-space: nowrap; }
+
+#wz-nav details { position: relative; }
+#wz-nav summary {
+    list-style: none; cursor: pointer; padding: 8px 10px; border-radius: 6px; white-space: nowrap;
+}
+#wz-nav summary::-webkit-details-marker { display: none; }
+#wz-nav summary::after { content: " \25BE"; opacity: .7; }
+#wz-nav summary:hover, #wz-nav details[open] > summary { background: rgba(255, 255, 255, .12); }
+#wz-nav .wz-active > summary { background: #405cf5; }
+
+#wz-nav .wz-drop {
+    position: fixed; margin-top: 4px; min-width: 220px; padding: 6px;
+    background: #fff; color: #1f2a44; border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+#wz-nav .wz-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; }
+#wz-nav .wz-item:hover { background: #eef1ff; }
+#wz-nav .wz-current { background: #dfe5ff; font-weight: 600; }
+
+/* shared badges + status */
+.wz-badge {
+    display: inline-block; margin-left: auto; padding: 1px 6px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; background: #dfe5ff; color: #2b3a8c; white-space: nowrap;
+}
+.wz-badge.wz-off { background: #e6e6e6; color: #555; }
+.wz-badge.wz-bad { background: #ffd9d9; color: #a10000; }
+a.wz-missing, a.wz-disabled { opacity: .55; cursor: not-allowed; }
+
+/* home launcher */
+#wz-home { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; font-family: -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+#wz-home h1 { margin: 8px 0 4px; }
+#wz-home h2 { font-size: 18px; margin: 24px 0 10px; color: #1f2a44; }
+#wz-home h2 small { font-weight: normal; color: #444; }
+#wz-home .wz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+#wz-home .wz-tile {
+    display: flex; flex-direction: column; gap: 6px; padding: 12px 14px;
+    background: #fff; color: #1f2a44; text-decoration: none; border-radius: 8px;
+    border: 1px solid #c9d3ff; box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+#wz-home .wz-tile:hover { border-color: #405cf5; box-shadow: 0 2px 8px rgba(64, 92, 245, .25); }
+#wz-home .wz-tile .wz-badge { margin-left: 0; align-self: flex-start; }
+#wz-home .wz-desc { font-size: 13px; color: #444; }
+#wz-home .wz-tile code { font-size: 12px; color: #405cf5; }
+#wz-home #wz-filter { width: 100%; max-width: 320px; padding: 6px 8px; margin-bottom: 8px; box-sizing: border-box; }
+#wz-home .wz-files { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+#wz-home .wz-files th, #wz-home .wz-files td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e6e9f5; font-size: 14px; }
+#wz-home .wz-files th { background: #1f2a44; color: #fff; font-weight: 600; }

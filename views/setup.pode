@@ -1,31 +1,37 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Music Player Setup - WZ Arena</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles/style.css" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/js/nav.js"></script>
 </head>
 <body>
-<div id="mainview">
-<form action="./setup" id="Playerconfig" method="post">
-<h2>Manual add</h2>
-    <div class="form-row'>
-        <label for="MusicPlayerIP">Music Player IP</label>
-        <input type="text" class="input-text input-text-block" id="MusicPlayerIP" name="MusicPlayerIP"/>
-    </div>
-    <div class="form-row'>
-        <label for="MusicPort">MusicPort</label>
-        <input type="text" class="input-text input-text-block" id="MusicPort" name="MusicPort"/>
-    </div>
-        <div class="form-row'>
-        <label for="DJIP">DJIP</label>
-        <input type="text" class="input-text input-text-block" id="DJIP" name="DJIP"/>
-    </div>
-    <div class="form-row mx-auto">
-        <input type="submit" class="btn-submit" id="btn-submit" />
-    </div>
-
-
-</form>
-</div>
+<main id="mainview" class="wz-page wz-narrow">
+    <header class="wz-header">
+        <h1>Music Player Setup</h1>
+        <p>Where the server should find the music player. Saved to data/config.json.</p>
+    </header>
+    <form action="./setup" id="Playerconfig" method="post" class="wz-card">
+        <div class="form-row">
+            <label for="MusicPlayerIP">Music player IP</label>
+            <input type="text" class="input-text input-text-block" id="MusicPlayerIP" name="MusicPlayerIP" />
+        </div>
+        <div class="form-row">
+            <label for="MusicPort">Music player port</label>
+            <input type="text" class="input-text input-text-block" id="MusicPort" name="MusicPort" />
+        </div>
+        <div class="form-row">
+            <label for="DJIP">DJ station IP</label>
+            <input type="text" class="input-text input-text-block" id="DJIP" name="DJIP" />
+        </div>
+        <div class="form-actions">
+            <input type="submit" class="btn-submit" id="btn-submit" value="Save" />
+        </div>
+    </form>
+</main>
 </body>
 </html>

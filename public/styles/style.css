@@ -1,97 +1,135 @@
+/* WZ shared theme - used by every operator page (not the audience overlay / final score screen).
+   Palette matches the nav bar in nav.css. */
+:root {
+    --wz-navy: #1f2a44;
+    --wz-accent: #405cf5;
+    --wz-accent-dark: #2f47d6;
+    --wz-bg: #eef2f8;
+    --wz-surface: #ffffff;
+    --wz-border: #d5dcef;
+    --wz-text: #1f2a44;
+    --wz-muted: #5b6478;
+    --wz-red: #d42f2f;
+    --wz-red-dark: #a81f1f;
+    --wz-red-tint: #fdeeee;
+    --wz-blue: #2457d6;
+    --wz-blue-dark: #183fa3;
+    --wz-blue-tint: #ebf1ff;
+    --wz-ok: #1e9e57;
+    --wz-radius: 10px;
+    --wz-shadow: 0 1px 2px rgba(31, 42, 68, .06), 0 2px 8px rgba(31, 42, 68, .06);
+}
+
+* { box-sizing: border-box; }
+
 body {
-    background-color: lightblue;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-button{
-    appearance: button;
-    backface-visibility: hidden;
-    background-color: #405cf5;
-    border-radius: 6px;
-    border-width: 0;
-    box-shadow: rgba(50, 50, 93, .1) 0 0 0 1px inset,rgba(50, 50, 93, .1) 0 2px 5px 0,rgba(0, 0, 0, .07) 0 1px 1px 0;
-    box-sizing: border-box;
-    color: #fff;
-    cursor: pointer;
-    font-family: -apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif;
-    font-size: 100%;
-    height: 44px;
-    line-height: 1.15;
-    margin: 12px 0 0;
-    outline: none;
-    overflow: hidden;
-    padding: 0 25px;
-    position: relative;
-    text-align: center;
-    text-transform: none;
-    transform: translateZ(0);
-    transition: all .2s,box-shadow .08s ease-in;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-    width: 100%;
-}
-option{
-    font-family: Arial, Helvetica, sans-serif;
-    font-size:  14px;
-}
-label{
-
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: bold;
+    margin: 0;
+    background: var(--wz-bg);
+    color: var(--wz-text);
+    font: 15px/1.4 -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-#RallyList{
-    margin: 2px;
-    margin-top: 10px;
+/* ---------- page shell ---------- */
+.wz-page { max-width: 1100px; margin: 0 auto; padding: 16px 20px 40px; }
+.wz-page.wz-wide { max-width: 1500px; }
+.wz-page.wz-narrow { max-width: 640px; }
 
+.wz-header { margin: 4px 0 16px; }
+.wz-header h1 { margin: 0 0 4px; font-size: 24px; color: var(--wz-navy); }
+.wz-header p { margin: 0; color: var(--wz-muted); }
+
+.wz-card {
+    background: var(--wz-surface);
+    border: 1px solid var(--wz-border);
+    border-radius: var(--wz-radius);
+    box-shadow: var(--wz-shadow);
+    padding: 16px;
+}
+.wz-card > h2, .wz-card-title {
+    margin: 0 0 12px; font-size: 16px; font-weight: 700; color: var(--wz-navy);
+}
+.wz-card.wz-red  { border-top: 6px solid var(--wz-red); }
+.wz-card.wz-blue { border-top: 6px solid var(--wz-blue); }
+.wz-card.wz-neutral { border-top: 6px solid var(--wz-navy); }
+.wz-card.wz-red  > h2 { color: var(--wz-red-dark); }
+.wz-card.wz-blue > h2 { color: var(--wz-blue-dark); }
+
+.wz-stack { display: grid; gap: 16px; }
+.wz-note { color: var(--wz-muted); font-size: 13px; margin: 8px 0 0; }
+
+/* ---------- buttons ---------- */
+button, input[type="submit"], input[type="button"], .button-9 {
+    appearance: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 18px;
+    border: 0; border-radius: 8px;
+    background: var(--wz-accent); color: #fff;
+    font: 600 15px/1.15 -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    transition: background-color .12s, transform .06s, box-shadow .12s;
+}
+button:hover, input[type="submit"]:hover, input[type="button"]:hover, .button-9:hover { background: var(--wz-accent-dark); }
+button:active, input[type="submit"]:active, input[type="button"]:active { transform: translateY(1px); box-shadow: none; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(64, 92, 245, .45); outline-offset: 2px; }
+button:disabled, .button-9:disabled { opacity: .5; cursor: default; }
+.button-9 { width: 100%; }
+
+.wz-btn-red   { background: var(--wz-red); }
+.wz-btn-red:hover { background: var(--wz-red-dark); }
+.wz-btn-blue  { background: var(--wz-blue); }
+.wz-btn-blue:hover { background: var(--wz-blue-dark); }
+.wz-btn-ghost { background: #fff; color: var(--wz-navy); border: 1px solid var(--wz-border); }
+.wz-btn-ghost:hover { background: #f2f4fb; }
+
+.wz-btn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.wz-btn-grid button { width: 100%; }
+
+/* ---------- forms ---------- */
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; color: var(--wz-navy); }
+input[type="text"], input[type="number"], input[type="password"], select, textarea {
+    width: 100%; padding: 9px 11px;
+    border: 1px solid var(--wz-border); border-radius: 8px;
+    background: #fff; color: var(--wz-text); font: inherit;
+}
+input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--wz-accent); }
+.form-row { margin-bottom: 14px; }
+.form-row.wz-pair { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.form-actions { margin-top: 18px; }
+option { font-size: 14px; padding: 3px 6px; }
+
+/* ---------- tables ---------- */
+.wz-table { width: 100%; border-collapse: collapse; }
+.wz-table th, .wz-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--wz-border); }
+.wz-table th { background: var(--wz-navy); color: #fff; font-weight: 600; }
+
+/* ---------- shared score matrix (scorekeeper, announcer, test arena, stacklight) ---------- */
+#Scorematrix {
+    width: 100%; border-collapse: separate; border-spacing: 3px;
+    text-align: center; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+#Scorematrix td { padding: 6px 8px; border-radius: 6px; font-size: 22px; }
+#Scorematrix .red  { background: var(--wz-red);  color: #fff; }
+#Scorematrix .blue { background: var(--wz-blue); color: #fff; }
+#Scorematrix .PointLines { background: #e7ebf5; color: var(--wz-navy); font-size: 17px; font-weight: 600; }
+#Scorematrix tr:first-child td { font-size: 18px; letter-spacing: .04em; text-transform: uppercase; }
+#Scorematrix tr:nth-child(2) td { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+#Scorematrix tr:nth-child(2) .red, #Scorematrix tr:nth-child(2) .blue { opacity: .85; }
+#Scorematrix .wz-section td { background: transparent; color: var(--wz-muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; padding-top: 10px; }
+#Scorematrix .wz-section .PointLines { background: transparent; }
+#Scorematrix .wz-total td { font-size: 30px; padding: 10px; }
+#Scorematrix .wz-total .PointLines { font-size: 18px; background: var(--wz-navy); color: #fff; }
+
+/* legacy ids kept for older pages */
+#RallyList { margin: 0; }
+#Settingsmenu {
+    position: fixed; top: 150px; right: 0; width: 300px;
+    background: var(--wz-surface); border: 1px solid var(--wz-border);
+    border-radius: var(--wz-radius) 0 0 var(--wz-radius); box-shadow: var(--wz-shadow); padding: 12px;
 }
 
-  #Settingsmenu{
-    background-color: aquamarine;
-    position: fixed;
-    top: 150px;
-  right: 0px;
-  width: 300px;
-  height: 250px;
-  border: 3px solid #73AD21;
-  margin: 2px;
-  }
-
-  
-/* CSS */
-.button-9 {
-  appearance: button;
-  backface-visibility: hidden;
-  background-color: #405cf5;
-  border-radius: 6px;
-  border-width: 0;
-  box-shadow: rgba(50, 50, 93, .1) 0 0 0 1px inset,rgba(50, 50, 93, .1) 0 2px 5px 0,rgba(0, 0, 0, .07) 0 1px 1px 0;
-  box-sizing: border-box;
-  color: #fff;
-  cursor: pointer;
-  font-family: -apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif;
-  font-size: 100%;
-  height: 44px;
-  line-height: 1.15;
-  margin: 12px 0 0;
-  outline: none;
-  overflow: hidden;
-  padding: 0 25px;
-  position: relative;
-  text-align: center;
-  text-transform: none;
-  transform: translateZ(0);
-  transition: all .2s,box-shadow .08s ease-in;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-  width: 100%;
-}
-
-.button-9:disabled {
-  cursor: default;
-}
-
-.button-9:focus {
-  box-shadow: rgba(50, 50, 93, .1) 0 0 0 1px inset, rgba(50, 50, 93, .2) 0 6px 15px 0, rgba(0, 0, 0, .1) 0 2px 2px 0, rgba(50, 151, 211, .3) 0 0 0 4px;
+@media (max-width: 720px) {
+    .wz-page { padding: 12px; }
+    #Scorematrix td { font-size: 17px; padding: 5px; }
+    .form-row.wz-pair { grid-template-columns: 1fr; }
 }

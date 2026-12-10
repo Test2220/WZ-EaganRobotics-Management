@@ -1,40 +1,32 @@
 <html>
 <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WZ Arena - Home</title>
+    <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/styles/style.css" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="/styles/nav.css" />
+    <script src="/js/nav.js"></script>
+    <script src="/js/home.js" defer></script>
 </head>
 <body>
-<div id="mainview">
-    <table>
-        <tr>
-        <td> <a href="./music"> Music Control</a></td>
-        </tr>
-
-        <tr>
-        <td> <a href="./arena/Audiance/game">Audiance Overlay</a></td>
-        </tr>
-        <tr>
-        <td> <a href="./arena/Audiance/AudioPlayback">Game Audio Playback</a></td>
-        </tr>
-        <tr>
-        <td> <a href="./arena/Announcer">Announcer</a></td>
-        </tr>
-        <tr>
-        <td> <a href="./arena/scorekeeper">Scorekeeper</a></td>
-        </tr>
-        <tr>
-        <td> <a href="./arena/points">ScoreDashboard</a></td>
-        </tr>
-        
-        
-        
-        <tr>
-        <td> <a href="./OBS">OBS Control</a></td>
-        </tr>
-        <tr>
-        <td> <a href="./api/home">Workstations List</a></td>
-        </tr>
-    </table>
+<div id="wz-home">
+    <h1>Eagan Robotics Week Zero</h1>
+    <p>Every page on this server. Pages are listed in <code>module/navigation/pages.json</code>; any other <code>.pode</code> file in <code>/views</code> still opens at <code>/view/&lt;folder&gt;/&lt;file&gt;</code>.</p>
+    <noscript>
+        <ul>
+            <li><a href="/arena/scorekeeper">Scorekeeper</a></li>
+            <li><a href="/arena/Announcer">Announcer</a></li>
+            <li><a href="/arena/Audiance/game">Audience Overlay</a></li>
+            <li><a href="/arena/final">Final Score Screen</a></li>
+            <li><a href="/arena/Audiance/AudioPlayback">Game Audio Playback</a></li>
+            <li><a href="/music">Music Control</a></li>
+            <li><a href="/arena/stack">Stacklight Test</a></li>
+            <li><a href="/api/arena/Stack/config">Stacklight Config</a></li>
+            <li><a href="/arena/Test">Test Arena</a></li>
+            <li><a href="/api/nav">Navigation JSON (all view files)</a></li>
+        </ul>
+    </noscript>
 </div>
 </body>
 </html>
